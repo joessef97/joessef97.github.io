@@ -82,10 +82,6 @@ ul{list-style:none;}
 .hero-links{display:flex;flex-wrap:wrap;gap:1.4rem;align-items:center;}
 .hero-links a{font-family:var(--fm);font-size:0.82rem;font-weight:500;color:var(--muted);text-decoration:none;border-bottom:1px solid rgba(17,17,17,0.2);padding-bottom:2px;transition:color .2s,border-color .2s;}
 .hero-links a:hover{color:var(--accent);border-color:var(--accent);}
-.hero-aside{border-left:2px solid rgba(212,69,26,0.35);padding-left:1.4rem;display:flex;flex-direction:column;gap:0.6rem;}
-.hero-aside .kicker{font-family:var(--fm);font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);margin-bottom:0.3rem;}
-.hero-aside p{font-family:var(--fd);font-weight:700;font-size:1.02rem;line-height:1.5;}
-.hero-aside p.dim{color:var(--muted);}
 
 /* ---------- SECTION HEADS ---------- */
 .s-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:2.2rem;}
@@ -103,36 +99,6 @@ ul{list-style:none;}
 .fact{background:var(--surface);border-radius:12px;padding:1.1rem 1.25rem;}
 .fact dt{font-family:var(--fm);font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--faint);margin-bottom:0.4rem;}
 .fact dd{font-family:var(--fd);font-weight:700;font-size:0.97rem;line-height:1.4;}
-
-/* ---------- PROJECTS ---------- */
-.proj-list{display:grid;gap:1.1rem;}
-.proj-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.1rem;}
-.card{background:var(--surface);border:1px solid rgba(17,17,17,0.06);border-radius:14px;transition:border-color .22s,transform .22s;}
-.card:hover{border-color:rgba(212,69,26,0.3);transform:translateY(-2px);}
-.card-lg{padding:clamp(1.4rem,3vw,2.1rem);}
-.card-sm{padding:1.5rem;display:flex;flex-direction:column;}
-.card-meta{display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-bottom:0.9rem;}
-.card-num{font-family:var(--fm);font-size:0.72rem;color:var(--faint);letter-spacing:0.08em;}
-.card-badge{font-family:var(--fm);font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);border:1px solid rgba(17,17,17,0.15);border-radius:2rem;padding:0.2rem 0.7rem;}
-.card-lg h3{font-family:var(--fd);font-weight:700;font-size:clamp(1.35rem,2.6vw,1.95rem);letter-spacing:-0.02em;line-height:1.15;margin-bottom:0.7rem;}
-.card-sm h3{font-family:var(--fd);font-weight:700;font-size:1.18rem;letter-spacing:-0.015em;line-height:1.25;margin-bottom:0.6rem;}
-.card-lg .desc{font-size:0.98rem;color:var(--muted);line-height:1.7;margin-bottom:1.3rem;max-width:760px;}
-.card-sm .desc{font-size:0.92rem;color:var(--muted);line-height:1.65;margin-bottom:0.9rem;}
-.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.8rem;margin-bottom:1.3rem;}
-.spec > div{background:var(--bg);border-radius:10px;padding:0.85rem 1rem;}
-.spec dt{font-family:var(--fm);font-size:0.66rem;letter-spacing:0.11em;text-transform:uppercase;color:var(--faint);margin-bottom:0.3rem;}
-.spec dd{font-family:var(--fd);font-weight:700;font-size:0.92rem;line-height:1.4;}
-.note{color:var(--text);padding-left:1rem;border-left:2px solid rgba(212,69,26,0.35);max-width:760px;}
-.card-lg .note{font-size:0.94rem;line-height:1.65;margin-bottom:1.3rem;}
-.card-sm .note{font-size:0.89rem;line-height:1.6;margin-bottom:1.1rem;padding-left:0.85rem;}
-.tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
-.tags li{font-family:var(--fm);font-size:0.76rem;background:rgba(17,17,17,0.06);padding:0.25rem 0.6rem;border-radius:5px;}
-.card-sm .tags li{font-size:0.74rem;padding:0.22rem 0.55rem;}
-.card-links{display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;margin-top:1.2rem;}
-.link-btn{display:inline-flex;align-items:center;min-height:40px;font-size:0.85rem;font-weight:600;text-decoration:none;padding:0.5rem 1.1rem;border-radius:2rem;border:1.5px solid rgba(17,17,17,0.16);color:var(--text);transition:background .2s,color .2s,border-color .2s;}
-.link-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
-.card-sm > .link-btn{margin-top:auto;align-self:flex-start;}
-.card-sm > .card-links{margin-top:auto;}
 
 /* ---------- SKILLS ---------- */
 .tinted{background:var(--surface);}
@@ -177,13 +143,11 @@ ul{list-style:none;}
 @media(max-width:820px){
   .nav{display:none;}
   .nav-toggle{display:flex;}
-  .hero-aside{border-left:none;border-top:2px solid rgba(212,69,26,0.35);padding-left:0;padding-top:1.2rem;}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
-  .card:hover{transform:none;}
 }
-</style>
+</style><link rel="stylesheet" href="portfolio.css">
 </head>
 <body id="top">
 
@@ -195,10 +159,10 @@ ul{list-style:none;}
       <span class="brand-mark" aria-hidden="true">YA</span>
       <span class="brand-name">Youssef Ahmed</span>
     </a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#about">About</a>
+    <button id="theme" aria-label="Toggle dark mode" aria-pressed="false">◐</button><nav class="nav" aria-label="Sections">
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
+      <a href="#about">About</a>
       <a href="#education">Education</a>
       <a class="nav-cta" href="#contact">Contact</a>
     </nav>
@@ -207,9 +171,9 @@ ul{list-style:none;}
     </button>
   </div>
   <nav class="nav-mobile" id="navMobile" aria-label="Sections">
-    <a href="#about">About</a>
     <a href="#projects">Projects</a>
     <a href="#skills">Skills</a>
+    <a href="#about">About</a>
     <a href="#education">Education</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -221,186 +185,36 @@ ul{list-style:none;}
   <section class="wrap hero" id="hero">
     <div class="hero-grid">
       <div>
-        <p class="pill">Open to junior software engineering roles</p>
+        <p class="pill">Open to junior roles</p>
         <h1>Youssef Ahmed</h1>
         <p class="hero-role">Full-Stack Software Engineer</p>
-        <p class="hero-desc">Software Engineer building full-stack web applications, AI-powered platforms, and automated testing solutions with React, Node.js, MongoDB, Java, Selenium, and OpenAI APIs.</p>
+        <p class="hero-desc">I build web apps with React and Node.js, from a comic creator that keeps characters consistent to a game library with personalized wishlists.</p>
         <div class="hero-cta">
-          <a class="btn btn-solid" href="#projects">View Projects</a>
+          <a class="btn btn-solid" href="#projects">View work ↓</a>
           <a class="btn btn-outline" href="assets/Youssef_Ahmed_CV.pdf" download>Download CV</a>
-          <a class="btn btn-outline" href="#contact">Contact Me</a>
+          
         </div>
         <div class="hero-links">
           <a href="https://github.com/joessef97" target="_blank" rel="noopener">GitHub &#8599;</a>
           <a href="https://linkedin.com/in/youssef-ahmed-545915283" target="_blank" rel="noopener">LinkedIn &#8599;</a>
-          <a href="mailto:youssef-ahmed02@hotmail.com">youssef-ahmed02@hotmail.com</a>
+          
         </div>
       </div>
-      <div class="hero-aside">
-        <p class="kicker">Working with</p>
-        <p>React &middot; TypeScript &middot; Node.js &middot; MongoDB &middot; Java</p>
-        <p class="dim">Selenium &middot; TestNG &middot; Cucumber / Gherkin &middot; JUnit5</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="section" id="about">
+      <div class="gallery"><div aria-live="polite"><a href="https://comicmind.vercel.app/" target="_blank" rel="noopener" class="shot" ><img src="assets/comicmind.png" alt="ComicMind homepage"><strong>ComicMind ↗</strong></a>
+<a href="https://game-discovery-platform-zeta.vercel.app/" target="_blank" rel="noopener" class="shot" hidden><img src="assets/game-discovery-platform.png" alt="Game Discovery homepage"><strong>Game Discovery ↗</strong></a>
+<a href="https://eventive-puce.vercel.app/" target="_blank" rel="noopener" class="shot" hidden><img src="assets/eventive.png" alt="Eventive homepage"><strong>Eventive ↗</strong></a></div><div class="controls"><button aria-label="Previous project">←</button><button aria-label="Next project">→</button></div></div></div></section>
+<section id="projects" class="section"><div class="wrap"><div class="s-head"><span class="s-num">01 / Projects</span><span class="s-rule"></span></div><h2 class="s-title">Selected work</h2>
+<div class="showcase">
+<article><a class="screen" href="https://comicmind.vercel.app/" target="_blank" rel="noopener"><img loading="lazy" src="assets/comicmind.png" alt="Open ComicMind demo"></a><div><small>AI comic creator</small><h3>ComicMind</h3><p>Turn a story idea into six illustrated panels. I used character sheets to keep faces consistent and a MongoDB queue so generation can resume after a worker restart.</p><p class="stack">TypeScript · React · Node.js · OpenAI</p><a href="https://comicmind.vercel.app/">Live demo ↗</a> <a href="https://github.com/joessef97/comicmind">GitHub ↗</a></div></article>
+<article><a class="screen" href="https://game-discovery-platform-zeta.vercel.app/" target="_blank" rel="noopener"><img loading="lazy" src="assets/game-discovery-platform.png" alt="Open Game Discovery demo"></a><div><small>Game library</small><h3>Game Discovery</h3><p>Search the IGDB catalog, save favorites and track upcoming releases. The app runs 105 automated tests on every push.</p><p class="stack">React · Express · MongoDB · Jest</p><a href="https://game-discovery-platform-zeta.vercel.app/">Live demo ↗</a> <a href="https://github.com/joessef97/game-discovery-platform">GitHub ↗</a></div></article>
+<article><a class="screen" href="https://eventive-puce.vercel.app/" target="_blank" rel="noopener"><img loading="lazy" src="assets/eventive.png" alt="Open Eventive demo"></a><div><small>Sports event booking</small><h3>Eventive</h3><p>Browse sports events and book tickets through a responsive interface built with vanilla JavaScript.</p><p class="stack">HTML · CSS · JavaScript</p><a href="https://eventive-puce.vercel.app/">Live demo ↗</a> </div></article></div><h3>More projects</h3>
+<details><summary>Glassdoor test automation<span>Java & Selenium</span></summary><p>I wrote positive and negative test cases for job search, reviews and employer pages as an academic project. <a href="https://github.com/joessef97/glassdoor-selenium-tests">GitHub ↗</a></p></details>
+<details><summary>Online Auction System<span>Java Swing</span></summary><p>I built the bidding interface and tested bidding rules and auction states with JUnit 5. <a href="https://github.com/joessef97/OnlineAuctionSystem-Java">GitHub ↗</a></p></details>
+<details><summary>Habit Tracker<span>React & MongoDB</span></summary><p>I built a microservice for creating habits, recording completions and reviewing history as part of a multi-team project. </p></details>
+<details><summary>2D Action Game<span>Java</span></summary><p>A single-level game with sword combat, checkpoints, dialogue and custom sound design. </p></details></div></section>
+<section class="section tinted" id="skills">
     <div class="wrap">
-      <div class="s-head"><span class="s-num">01 / About</span><span class="s-rule"></span></div>
-      <div class="two-col">
-        <div class="about-text">
-          <h2 class="s-title">I build usable software, not just coursework.</h2>
-          <p>I'm a Software Engineering student at The British University in Egypt (BUE), affiliated with London South Bank University, graduating in 2026. My work spans backend development, REST APIs, full-stack product features, automated testing, performance optimization, and software design.</p>
-          <p>I enjoy projects with real product shape: protected user accounts, searchable interfaces, persistent data, deployed demos, testable backend logic, and details that make an app feel finished. My current focus is full-stack development, practical AI integration, and reliable test coverage.</p>
-        </div>
-        <dl class="fact-grid">
-          <div class="fact"><dt>University</dt><dd>The British University in Egypt (BUE)</dd></div>
-          <div class="fact"><dt>Degree</dt><dd>BSc Computer Science &mdash; Software Engineering</dd></div>
-          <div class="fact"><dt>Focus</dt><dd>Full-stack web apps, APIs, AI product features</dd></div>
-          <div class="fact"><dt>Languages</dt><dd>Arabic (Native) &middot; English (Fluent)</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section class="section" id="projects">
-    <div class="wrap">
-      <div class="s-head"><span class="s-num">02 / Projects</span><span class="s-rule"></span></div>
-      <h2 class="s-title" style="margin-bottom:0.6rem">Selected Projects</h2>
-      <p class="s-intro" style="margin-bottom:2.5rem">Seven academic and personal projects, most recent first. Live demos are linked where a deployment exists.</p>
-
-      <div class="proj-list">
-
-        <article class="card card-lg">
-          <div class="card-meta">
-            <span class="card-num">01 &middot; 2025&ndash;2026</span>
-            <span class="card-badge">Graduation project</span>
-          </div>
-          <h3>ComicMind</h3>
-          <p class="desc">AI comic-generation platform that turns text prompts into multi-panel stories while maintaining consistent character appearance across generated images. Built with a React/TypeScript frontend, Node.js/Express API, MongoDB, OpenAI API, Cloudinary, and JWT authentication.</p>
-          <dl class="spec">
-            <div><dt>Role</dt><dd>Full-stack developer</dd></div>
-            <div><dt>Character consistency</dt><dd>Structured character sheets and repeated visual prompts reduce appearance drift between panels</dd></div>
-            <div><dt>Reliability</dt><dd>Durable MongoDB-backed job queue resumes in-flight generation after a tab closes or a worker restarts</dd></div>
-            <div><dt>Validation</dt><dd>Recovery tested by terminating the worker mid-generation against a live MongoDB instance</dd></div>
-          </dl>
-          <p class="note">K6 benchmarks recorded 0% failed requests and ~118 ms average API response time under concurrent load. Targeted MongoDB indexes also improved comic retrieval by shifting query execution from COLLSCAN to IXSCAN.</p>
-          <div class="proj-row">
-            <article class="card card-sm">
-              <h3>Multilingual Support</h3>
-              <p class="desc">Implemented multilingual comic generation with Arabic language support and editable SVG-based speech bubbles for dialogue localization.</p>
-            </article>
-            <article class="card card-sm">
-              <h3>AI Safety</h3>
-              <p class="desc">Developed an AI Safety Guard to filter inappropriate prompts and integrated fallback mechanisms to improve image-generation reliability.</p>
-            </article>
-            <article class="card card-sm">
-              <h3>Community Features</h3>
-              <p class="desc">Built a public comic gallery with publishing, ratings, comments, sharing, and PDF/PNG export functionality.</p>
-            </article>
-          </div>
-          <ul class="tags">
-            <li>React</li><li>TypeScript</li><li>Node.js</li><li>MongoDB</li><li>Job Queues</li><li>Vitest</li><li>OpenAI API</li><li>Cloudinary</li><li>JWT</li>
-          </ul>
-          <div class="card-links">
-            <a class="link-btn" href="https://comicmind.vercel.app/" target="_blank" rel="noopener">Live Demo &#8599;</a>
-            <a class="link-btn" href="https://github.com/joessef97/comicmind" target="_blank" rel="noopener">Source &#8599;</a>
-            <a class="link-btn" href="mailto:youssef-ahmed02@hotmail.com?subject=ComicMind%20technical%20walkthrough">Discuss Build</a>
-          </div>
-        </article>
-
-        <article class="card card-lg" id="project-glassdoor">
-          <div class="card-meta">
-            <span class="card-num">02 &middot; 2025</span>
-          </div>
-          <h3>Glassdoor Web Application Testing</h3>
-          <p class="desc">Automated UI testing project for Glassdoor using Selenium WebDriver and Java, with TestNG for execution and Cucumber/Gherkin for BDD scenarios.</p>
-          <dl class="spec">
-            <div><dt>Role</dt><dd>Test design &amp; automation</dd></div>
-            <div><dt>Coverage</dt><dd>Job search, company reviews, employer overview</dd></div>
-            <div><dt>Context</dt><dd>Academic project, not client work</dd></div>
-          </dl>
-          <p class="note">Covers positive and negative scenarios for job search, company reviews, and employer overview behavior, with structured test cases, test data, expected results, and alternative paths.</p>
-          <ul class="tags">
-            <li>Java</li><li>Selenium WebDriver</li><li>TestNG</li><li>Cucumber</li><li>Gherkin</li><li>BDD</li>
-          </ul>
-          <div class="card-links">
-            <a class="link-btn" href="https://github.com/joessef97/glassdoor-selenium-tests" target="_blank" rel="noopener">Source &#8599;</a>
-          </div>
-        </article>
-
-        <div class="proj-row">
-
-          <article class="card card-sm">
-            <span class="card-num" style="margin-bottom:0.7rem">03 &middot; 2025</span>
-            <h3>Game Discovery Platform</h3>
-            <p class="desc">Full-stack platform for discovering games and tracking a personal collection, built on live data from the Twitch IGDB catalogue. JWT auth with email password reset, favorites and wishlist, top charts and upcoming releases, plus search history.</p>
-            <p class="note">Covered by 105 tests with CI on every push. Deployed as a static React build and a serverless Express API sharing one origin.</p>
-            <ul class="tags" style="margin-bottom:1.1rem">
-              <li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li><li>Jest</li><li>Vercel</li>
-            </ul>
-            <div class="card-links">
-              <a class="link-btn" href="https://game-discovery-platform-zeta.vercel.app/" target="_blank" rel="noopener">Live Demo &#8599;</a>
-              <a class="link-btn" href="https://github.com/joessef97/game-discovery-platform" target="_blank" rel="noopener">Source &#8599;</a>
-            </div>
-          </article>
-
-          <article class="card card-sm">
-            <span class="card-num" style="margin-bottom:0.7rem">04 &middot; 2025</span>
-            <h3>Online Auction System</h3>
-            <p class="desc">GUI-based auction system in Java Swing applying Strategy, Observer, and Template Method design patterns. Backed by JUnit5 test suites for bidding and auction lifecycle logic.</p>
-            <p class="note">Highlights object-oriented design, test coverage, and maintainable Java architecture.</p>
-            <ul class="tags" style="margin-bottom:1.1rem">
-              <li>Java</li><li>Swing</li><li>JUnit5</li><li>Design Patterns</li>
-            </ul>
-            <a class="link-btn" href="https://github.com/joessef97/OnlineAuctionSystem-Java" target="_blank" rel="noopener">Source &#8599;</a>
-          </article>
-
-          <article class="card card-sm">
-            <span class="card-num" style="margin-bottom:0.7rem">05 &middot; 2024</span>
-            <h3>Habit Tracker Microservice</h3>
-            <p class="desc">Standalone microservice in a multi-team project delivering create, edit, delete, complete, and history tracking features with a React/Vite/Tailwind frontend and MongoDB Atlas backend.</p>
-            <p class="note">Demonstrates ownership inside a team system and the ability to ship a bounded service.</p>
-            <ul class="tags">
-              <li>React</li><li>Vite</li><li>Node.js</li><li>MongoDB Atlas</li><li>Tailwind CSS</li>
-            </ul>
-          </article>
-
-          <article class="card card-sm">
-            <span class="card-num" style="margin-bottom:0.7rem">06 &middot; 2022</span>
-            <h3>2D Action Game</h3>
-            <p class="desc">Single-level 2D game with sword combat, health bar UI, checkpoint-based respawn, dialogue interaction, and custom background music and sound effects.</p>
-            <p class="note">Adds range beyond web apps, with gameplay loops, state management, and interaction design.</p>
-            <ul class="tags">
-              <li>Java</li><li>Game Engine</li><li>Sound Design</li>
-            </ul>
-          </article>
-
-          <article class="card card-sm">
-            <span class="card-num" style="margin-bottom:0.7rem">07 &middot; 2025</span>
-            <h3>Sports Event Booking</h3>
-            <p class="desc">Responsive frontend for browsing and booking sports events, featuring interactive JavaScript behavior and a clean, semantic HTML/CSS interface.</p>
-            <p class="note">A focused frontend project that shows layout, interaction, and responsive UI fundamentals.</p>
-            <ul class="tags" style="margin-bottom:1.1rem">
-              <li>HTML</li><li>CSS</li><li>JavaScript</li>
-            </ul>
-            <div class="card-links">
-              <a class="link-btn" href="https://eventive-puce.vercel.app/" target="_blank" rel="noopener">Live Demo &#8599;</a>
-              <a class="link-btn" href="https://github.com/joessef97/eventive" target="_blank" rel="noopener">Source &#8599;</a>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section class="section tinted" id="skills">
-    <div class="wrap">
-      <div class="s-head"><span class="s-num">03 / Skills</span><span class="s-rule"></span></div>
+      <div class="s-head"><span class="s-num">02 / Skills</span><span class="s-rule"></span></div>
       <h2 class="s-title" style="margin-bottom:2.3rem">Technical Skills</h2>
       <div class="skill-grid">
 
@@ -450,8 +264,26 @@ ul{list-style:none;}
     </div>
   </section>
 
-  <!-- EDUCATION -->
-  <section class="section" id="education">
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="s-head"><span class="s-num">03 / About</span><span class="s-rule"></span></div>
+      <div class="two-col">
+        <div class="about-text">
+          <h2 class="s-title">About me</h2>
+          <p>I'm a Software Engineering student at The British University in Egypt (BUE), affiliated with London South Bank University, graduating in 2026. My work spans backend development, REST APIs, full-stack product features, automated testing, performance optimization, and software design.</p>
+          <p>I like testing what happens when something goes wrong. For ComicMind, I stopped the worker halfway through a comic to check that it could pick up the unfinished panels after a restart.</p>
+        </div>
+        <dl class="fact-grid">
+          <div class="fact"><dt>University</dt><dd>The British University in Egypt (BUE)</dd></div>
+          <div class="fact"><dt>Degree</dt><dd>BSc Computer Science &mdash; Software Engineering</dd></div>
+          <div class="fact"><dt>Focus</dt><dd>Full-stack web apps, APIs, AI product features</dd></div>
+          <div class="fact"><dt>Languages</dt><dd>Arabic (Native) &middot; English (Fluent)</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+<section class="section" id="education">
     <div class="wrap">
       <div class="s-head"><span class="s-num">04 / Education</span><span class="s-rule"></span></div>
       <div class="edu-grid">
@@ -478,7 +310,7 @@ ul{list-style:none;}
           <p class="lead">Open to software engineering opportunities, internships, collaborations, and technical walkthroughs of my projects.</p>
           <p class="fine">Based in Egypt. Available for remote-friendly roles and project conversations. Email is the fastest way to reach me &mdash; messages go straight to my inbox.</p>
         </div>
-        <div class="contact-list">
+        <div class="contact-list"><button id="copy" aria-live="polite">Copy email address</button>
           <a class="contact-item" href="mailto:youssef-ahmed02@hotmail.com">
             <span><span class="label">Email</span><span class="value">youssef-ahmed02@hotmail.com</span></span>
             <span class="arrow" aria-hidden="true">&#8594;</span>
@@ -544,5 +376,6 @@ var io = new IntersectionObserver(function (entries) {
 sections.forEach(function (s) { if (s) io.observe(s); });
 </script>
 
-</body>
+<script src="portfolio.js"></script></body>
 </html>
+
