@@ -21,27 +21,61 @@ button{cursor:pointer;color:inherit;background:none;font:inherit}
 .shot strong{font:700 18px var(--fd);display:flex;align-items:center;height:44px;margin-top:16px}
 .controls{position:absolute;right:0;bottom:1px;display:flex;gap:8px}
 .controls button:hover,#theme:hover{background:var(--text);color:var(--bg)}
-.showcase{display:grid;grid-template-columns:1fr 1fr;gap:52px 36px;margin:36px 0 56px}
-.showcase article:first-child{grid-column:1/-1;display:grid;grid-template-columns:52% 1fr;align-items:center;gap:5%;background:var(--surface);border-radius:20px;padding:4%}
-.screen{display:block;margin-bottom:24px}
-article:first-child .screen{margin:0}
+.hero-aside{display:flex;gap:8px 22px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--border);padding-top:22px;margin-top:36px;font-size:15px;color:var(--muted)}
+.hero-aside .kicker,.card-num,.card-badge,.spec dt{font:500 12px/1.6 var(--fm);color:var(--accent)}
+.hero-aside .kicker{text-transform:uppercase;letter-spacing:.08em}
+.hero-cta .btn{padding-inline:1.15rem}
+.hero-links{gap:12px 20px}
+.hero-links a{font-size:13px}
+.proj-list{display:grid;gap:42px}
+.proj-row,.feature-top,.spec{display:grid;gap:24px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.demos,.feature-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+.feature-top{align-items:center}
+.card-lg{padding:clamp(20px,3vw,40px);background:var(--surface);border-radius:18px}
+.card-meta,.tags,.card-links{display:flex;flex-wrap:wrap;gap:8px 14px}
+.card-meta{justify-content:space-between}
+.card h3{font:700 clamp(22px,2.1vw,30px)/1.15 var(--fd);margin:10px 0 14px}
+.card-sm{display:flex;flex-direction:column;min-width:0}
+.card-sm h3{font-size:22px}
+.feature-top h3{font-size:clamp(25px,2.65vw,38px)}
+.card p{line-height:1.58;color:var(--muted)}
+.card .note{margin-top:14px}
+.spec{margin:23px 0 16px;border-block:1px solid var(--border);padding:19px 0;gap:18px}
+.feature-top+.spec{grid-template-columns:1fr 1.6fr 1.6fr 1.6fr}
+.spec dd{font-size:15px;line-height:1.5;margin-top:5px}
+.card-lg .proj-row{margin-top:24px}
+.card-lg .card-sm h3{font-size:18px}
+.tags{gap:6px;margin:18px 0}
+.tags li{font:12px/1.5 var(--fm);padding:4px 9px;background:var(--surface);border-radius:5px}
+.card-lg .tags li{background:var(--bg)}
+.link-btn{font-weight:700;text-underline-offset:5px;align-self:start}
+.link-btn:hover{color:var(--accent)}
+.card-sm>.link-btn,.card-sm>.card-links{margin-top:auto}
+.screen{display:block;margin-bottom:22px}
+.feature-top .screen{margin:0}
 .screen img{width:100%;transition:transform .4s}
 .screen:hover img{transform:scale(1.035)}
-#projects h3{font:700 clamp(24px,2.6vw,34px) var(--fd);margin:6px 0 12px}
-#projects small,.stack,summary span{font:500 13px/1.6 var(--fm);color:var(--accent)}
-#projects p{color:var(--muted);max-width:55ch;margin-bottom:18px}
-#projects a:not(.screen){font-weight:700;margin-right:18px;text-underline-offset:5px}
-details{border-top:1px solid var(--border)}
-summary{cursor:pointer;font-size:18px;font-weight:600;padding:19px 0}
-summary span{float:right}
+@media(max-width:1050px){
+.feature-top+.spec{grid-template-columns:1fr 1fr}
+.hero-cta .btn{padding-inline:13px}
+}
+@media(max-width:900px){
+.feature-top,.proj-row:not(.demos){grid-template-columns:1fr}
+.hero-links a{overflow-wrap:anywhere}
+.hero-aside{display:grid;gap:8px}
+}
+@media(max-width:710px){
+.demos,.feature-top+.spec,.spec{grid-template-columns:1fr}
+.proj-row:not(.demos) .card-sm+.card-sm{border-top:1px solid var(--border);padding-top:16px}
+.pill{font-size:10px;letter-spacing:.04em}
+}
 #copy{align-self:start;border:0;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){
-.hero-grid,.showcase,.showcase article:first-child,.two-col{grid-template-columns:1fr;gap:32px}
+.hero-grid,.two-col{grid-template-columns:1fr;gap:32px}
 .hero-grid{gap:40px}
 .hero h1{font-size:clamp(36px,10vw,66px)}
 .hero-desc{max-width:55ch}
 .shot strong{font-size:15px}
-summary span{float:none;display:block}
 .hero-cta .btn{padding:12px 16px}
 .contact-item{overflow-wrap:anywhere}
 }
